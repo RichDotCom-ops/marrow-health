@@ -102,6 +102,7 @@ nav a{font-size:11px}
 .tg{position:relative;width:50px;height:30px;flex:none}.tg input{opacity:0;width:0;height:0}.tg i{position:absolute;inset:0;background:#e5e7eb;border-radius:99px;transition:.2s}.tg i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.2s}.tg input:checked+i{background:#84cc16}.tg input:checked+i:after{left:23px}
 .flbl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0}.flbl input,.flbl textarea{margin-top:5px}.flbl small{font-weight:500;font-size:11px}.flbl input,.flbl textarea{font-weight:500;font-size:15px}
 nav,#t-today,#t-money,#t-set,#timer{display:none!important}#t-food{display:block!important}body{padding-bottom:30px}.fab{bottom:28px}header{justify-content:flex-start}.gbtn{margin-left:auto;display:flex;align-items:center;font-weight:700;font-size:13px;color:var(--gd);background:var(--gl);padding:7px 12px;border-radius:99px;cursor:pointer}
+.obl{text-align:center;margin-top:40px}.obo{cursor:pointer}.chev{color:#c4c4c4}#onb{position:fixed;inset:0;z-index:46;background:linear-gradient(180deg,#f7fee7,#fafafa 45%);overflow:auto}#onb[hidden]{display:none}
 </style></head><body>
 <header><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#84cc16"/><path d="M14 46V20l9 13 9-13 9 13 9-13v26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marrow <span>Food</span></b><a class="gbtn" onclick="openGoals()"><i data-i="target"></i>Goals</a></header>
 <main>
@@ -173,9 +174,10 @@ nav,#t-today,#t-money,#t-set,#timer{display:none!important}#t-food{display:block
  <label class="flbl">Time<input type="time" id="ptime"></label>
  <label class="flbl">Exercises <small>one per line · "Name | 3 x 15 (60s rest)"</small><textarea id="pex" rows="6"></textarea></label>
  <div class="row"><button class="ghost" style="flex:1" onclick="closeOv()">Cancel</button><button style="flex:2" onclick="savePlan()"><i data-i="check"></i>Save</button></div></div></div>
-<div id="goalsheet" class="ov" hidden><div class="sh"><div class="grab"></div><h2>Daily food goals</h2><div class="goals">
+<div id="goalsheet" class="ov" hidden><div class="sh"><div class="grab"></div><div class="sess"><h2>Daily food goals</h2><a class="gbtn" onclick="closeOv();onb(1)">Redo setup</a></div><div class="goals">
  <label>Calories<input type="number" id="gk"></label><label>Protein g<input type="number" id="gp"></label><label>Carbs g<input type="number" id="gc"></label><label>Fat g<input type="number" id="gf"></label></div>
  <div class="row" style="margin-top:14px"><button class="ghost" style="flex:1" onclick="closeOv()">Cancel</button><button style="flex:2" onclick="saveGoals();closeOv()"><i data-i="check"></i>Save</button></div></div></div>
+<div id="onb" hidden><div class="chkin"><div id="onbody"></div></div></div>
 <div id="mdet" hidden><button class="mx" onclick="$('mdet').hidden=true" aria-label="Close"><i data-i="x"></i></button><div id="mdbody"></div></div>
 <div id="sheet" hidden><div class="sh"><img id="shimg"><div id="shbody"></div></div></div>
 <nav><a href="#" data-t="today" class="on"><i data-i="dumb"></i>Workout</a><a href="#" data-t="food"><i data-i="spark"></i>Body & AI</a><a href="#" data-t="money"><i data-i="wallet"></i>Money</a><a href="#" data-t="set"><i data-i="gear"></i>Settings</a></nav>
@@ -230,6 +232,17 @@ function openChk(){const now=new Date(),w=now.getDay(),p=S.plan[w],G=S.goals,lw=
  $("chk").hidden=false;icons($("chk"))}
 function doChk(){const v=+$("cw").value;if(v){S.weights=S.weights.filter(w=>w.d!==day());S.weights.push({d:day(),v})}closeChk();renderW()}
 function closeChk(){S.chkd=day();save();$("chk").hidden=true}
+const GO={gain:["Eat more","Gain healthy weight","up","#84cc16"],keep:["Stay the same","Keep my weight steady","check","#3b82f6"],healthy:["Eat healthier","Better food, same amount","spark","#f59e0b"],lose:["Lose a little","Slow and healthy","down","#8b5cf6"]};
+let ob={};function onb(step){const b=$("onbody");
+ if(step===1){b.innerHTML=`<div class="obl"><svg viewBox="0 0 64 64" width="56"><rect width="64" height="64" rx="16" fill="#84cc16"/><path d="M14 46V20l9 13 9-13 9 13 9-13v26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="mut" style="text-align:center;margin:14px 0 0">Step 1 of 2</p><h1 class="chkh" style="text-align:center">What's your food goal?</h1>`+Object.entries(GO).map(([k,[t,d,ic,c]])=>`<div class="ci obo" onclick="ob.goal='${k}';onb(2)"><span style="background:${c}"><i data-i="${ic}"></i></span><div style="flex:1"><b>${t}</b><p class="mut">${d}</p></div><i data-i="chev" class="chev"></i></div>`).join("")}
+ else{b.innerHTML=`<button class="mx" style="position:absolute;top:14px" onclick="onb(1)" aria-label="Back"><i data-i="chev" style="transform:rotate(180deg)"></i></button><p class="mut" style="text-align:center;margin:70px 0 0">Step 2 of 2</p><h1 class="chkh" style="text-align:center">What do you weigh?</h1><p class="mut" style="text-align:center;margin-top:-8px">Only used to set your daily goals. It stays on your phone.</p>
+ <div class="amt" style="margin:24px 0"><input type="number" inputmode="decimal" id="obw" placeholder="0"><span style="font-size:22px">lb</span></div>
+ <button style="width:100%;padding:15px;font-size:16px" onclick="finOnb()"><i data-i="check"></i>Set my goals</button><p style="text-align:center"><a class="mut" style="cursor:pointer;text-decoration:underline" onclick="finOnb(true)">Skip</a></p>`;setTimeout(()=>$("obw").focus(),200)}
+ $("onb").hidden=false;icons($("onb"))}
+function finOnb(skip){const w=skip?0:+$("obw").value,g=ob.goal||"healthy";let k=w?Math.round(w*15/50)*50:2000;
+ k+= g==="gain"?300:g==="lose"?-350:0;k=Math.max(1600,Math.min(3500,k));const p=w?Math.round(w*(g==="gain"?0.8:0.7)/5)*5:100,f=Math.round(k*0.3/9),c=Math.round((k-p*4-f*9)/4);
+ S.goals={k,p,c,f};S.profile={goal:g,w:w||null};save();$("onb").hidden=true;renderFood();
+ $("shbody").innerHTML=`<h2>You're all set</h2><p class="mut">Your daily goal for "${GO[g][0].toLowerCase()}":</p><div class="big">${k.toLocaleString()} <small>cal</small></div><div class="mm big3"><span><i data-i="meat" style="color:#ef4444"></i>${p}g protein</span><span><i data-i="wheat" style="color:#f59e0b"></i>${c}g carbs</span><span><i data-i="drop" style="color:#3b82f6"></i>${f}g fat</span></div><p class="tip"><i data-i="spark"></i>Tap + after each meal to snap it. You can change goals anytime from Goals.</p><button style="width:100%" onclick="$('sheet').hidden=true">Let's go</button>`;$("shimg").removeAttribute("src");$("shimg").hidden=true;$("sheet").hidden=false;icons($("sheet"))}
 function goSave(){document.querySelector('nav a[data-t=money]').click();setTimeout(openSav,250)}
 function nextW(){const w=new Date().getDay();for(let i=1;i<8;i++){const p=S.plan[(w+i)%7];if(p&&p.ex.length)return DAYS[(w+i)%7]+", "+p.name}return"none set"}
 let TI;function rest(s){clearInterval(TI);let l=+s;$("timer").hidden=false;$("tleft").textContent=l;TI=setInterval(()=>{l--;$("tleft").textContent=l;if(l<=0){stopT();try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}},1000)}
@@ -264,7 +277,7 @@ function saveGoals(){S.goals={k:+$("gk").value||3000,p:+$("gp").value||150,c:+$(
 document.querySelectorAll(".seg a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".seg a").forEach(x=>x.classList.remove("on"));a.classList.add("on");fd=+a.dataset.d;renderFood()});
 const shrink=(src,max,q)=>new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.src=src});
 const onPhoto=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=async()=>{const big=await shrink(r.result,1024,.82),th=await shrink(r.result,640,.72);
- $("shimg").src=big;$("shbody").innerHTML='<div class="scan"><span></span>Marrow AI is reading your meal…</div>';$("sheet").hidden=false;
+ $("shimg").hidden=false;$("shimg").src=big;$("shbody").innerHTML='<div class="scan"><span></span>Marrow AI is reading your meal…</div>';$("sheet").hidden=false;
  try{const res=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+ANON},body:JSON.stringify({mode:"food",image:big,style:"balanced"})});const j=await res.json();
   if(!j.ok||!j.food)throw new Error(j.reply||"AI error");const x=setQty({...j.food,qty:1},1);
   window.scanQ=d=>{setQty(x,x.qty+d);draw()};
@@ -324,9 +337,9 @@ function tick(){const now=new Date();if(now.getDay()===5&&now.toTimeString().sli
  try{if(Notification.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification("Marrow Health",{body:msg})).catch(()=>new Notification("Marrow Health",{body:msg}));else alert(msg)}catch(e){}}
 async function ask(){const q=$("q").value.trim();if(!q)return;const c=$("chat");$("q").value="";
  c.insertAdjacentHTML("beforeend",`<div class="msg me">${esc(q)}</div>`);const a=document.createElement("div");a.className="msg ai";a.textContent="Thinking…";c.append(a);
- const w=S.weights.at(-1),m=S.meals[day()]||[],ctx=`Goal: eat well and hit daily food goals. Today eaten ${m.reduce((x,y)=>x+y.calories,0)} of ${S.goals.k} cal, ${m.reduce((x,y)=>x+y.protein,0)}g of ${S.goals.p}g protein.`;
+ const w=S.weights.at(-1),m=S.meals[day()]||[],ctx=`Goal: ${S.profile?GO[S.profile.goal][1]:"eat well"}. Today eaten ${m.reduce((x,y)=>x+y.calories,0)} of ${S.goals.k} cal, ${m.reduce((x,y)=>x+y.protein,0)}g of ${S.goals.p}g protein.`;
  try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+ANON},body:JSON.stringify({text:q,context:ctx,style:"balanced"})});const j=await r.json();a.textContent=j.reply||"No answer, try again."}catch(e){a.textContent="Couldn't reach the AI. Check your connection."}}
 document.querySelectorAll("nav a").forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll("nav a,.tab").forEach(x=>x.classList.remove("on"));a.classList.add("on");$("t-"+a.dataset.t).classList.add("on");if(a.dataset.t==="food"){renderFood();renderW()}if(a.dataset.t==="money")renderMoney();if(a.dataset.t==="set"){renderPlan();nstat()}});
 try{navigator.serviceWorker?.register('sw.js')}catch(e){}
-icons();renderToday();renderFood();renderW();renderMoney();renderPlan();
+icons();if(!S.profile)setTimeout(()=>onb(1),50);renderToday();renderFood();renderW();renderMoney();renderPlan();
 </script></body></html>
