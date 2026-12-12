@@ -72,13 +72,28 @@ nav a{font-size:11px}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}.chips a{padding:8px 14px;border-radius:99px;background:var(--gl);color:var(--gd);font-weight:700;cursor:pointer}
 .gl{display:block;text-align:center;margin-bottom:14px}.hint{text-align:center;color:var(--mut);font-size:12px;display:flex;justify-content:center;align-items:center}
 .flip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-</style></head><body>
+.wtitle{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1}.rnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.excard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 14px #0000000a}.excard.done{background:#fbfef5;border-color:#d9f99d}
+.eic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}.eic svg{width:26px;height:26px}
+.setrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.setd{width:34px;height:34px;border-radius:50%;padding:0;background:#fff;border:2px solid var(--line);color:var(--mut);font-size:13px}.setd.on{color:#fff}
+.restb{margin-left:auto;background:#f3f4f6;color:var(--ink);padding:7px 10px;font-size:13px}.restb i[data-i]{width:14px;height:14px;margin-right:3px}
+.wd span{color:inherit}.wd b{font-size:11px}
+.sban{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#65a30d,#365314);color:#fff;border-radius:18px;padding:14px;margin:10px 0;cursor:pointer;box-shadow:0 10px 24px #4d7c0f40}.sban span{width:40px;height:40px;border-radius:12px;background:#ffffff26;display:flex;align-items:center;justify-content:center}.sban span i[data-i]{margin:0}.sban div{flex:1}.sban p{margin:2px 0 0;font-size:13px;opacity:.85}
+#mdet{position:fixed;inset:0;background:#fafafa;z-index:40;overflow:auto;animation:su .3s cubic-bezier(.2,.8,.2,1)}#mdet[hidden]{display:none}
+.mdimg{width:100%;height:46vh;object-fit:cover;display:flex}.mdc{max-width:560px;margin:-28px auto 0;position:relative;background:#fafafa;border-radius:26px 26px 0 0;padding:18px 14px 40px}.mdc h1{margin:8px 4px 0;font-size:28px;letter-spacing:-.6px}
+.mx{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:41;width:42px;height:42px;border-radius:50%;padding:0;background:#fffffff0;color:var(--ink);box-shadow:0 4px 14px #0003}.mx i[data-i]{margin:0}
+.excard .mi b{white-space:normal;display:block;line-height:1.25}</style></head><body>
 <header><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#84cc16"/><path d="M14 46V20l9 13 9-13 9 13 9-13v26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marrow <span>Health</span></b></header>
 <main>
 <section class="tab on" id="t-today">
- <div class="card hero"><div class="sess"><div><p class="mut" id="dayname"></p><h2 id="hello">Today</h2></div><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#ecfccb" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="15" fill="none" stroke="#84cc16" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><b id="prog">0/0</b></div></div></div>
+ <div id="savebanner"></div>
+ <div class="seg"><a class="on" id="dayname">Today</a></div>
+ <div class="card kcal"><div><p class="mut" id="hello" style="margin:0 0 4px"></p><div class="wtitle" id="wtitle">Rest day</div><p class="mut sm2" id="wsub"></p></div><div class="kring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#f3f4f6" stroke-width="3.5"/><circle id="ringc" cx="18" cy="18" r="15.5" fill="none" stroke="#84cc16" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><b id="prog" class="rnum">0/0</b></div></div>
+ <div class="macros" id="wstats"></div>
+ <h3 class="sub" id="exhead">Exercises</h3>
  <div id="sessions"></div>
- <div class="card"><h2><i data-i="cal"></i>This week</h2><div id="week" class="week"></div></div>
+ <h3 class="sub">This week</h3>
+ <div class="card"><div id="week" class="week"></div></div>
 </section>
 <section class="tab" id="t-food">
  <div class="seg"><a class="on" data-d="0">Today</a><a data-d="1">Yesterday</a></div>
@@ -128,6 +143,7 @@ nav a{font-size:11px}
 <div class="chips"><a data-v="10">$10</a><a data-v="25">$25</a><a data-v="50">$50</a><a data-v="100">$100</a><a data-v="200">$200</a></div>
 <label class="mut gl">Savings goal <input type="number" id="sgoal" class="inl"></label>
 <div class="row"><button class="ghost" style="flex:1" onclick="closeOv()">Cancel</button><button style="flex:2" id="sgo" onclick="doSave()">Add money</button></div></div></div>
+<div id="mdet" hidden><button class="mx" onclick="$('mdet').hidden=true" aria-label="Close"><i data-i="x"></i></button><div id="mdbody"></div></div>
 <div id="sheet" hidden><div class="sh"><img id="shimg"><div id="shbody"></div></div></div>
 <nav><a href="#" data-t="today" class="on"><i data-i="dumb"></i>Workout</a><a href="#" data-t="food"><i data-i="spark"></i>Body & AI</a><a href="#" data-t="money"><i data-i="wallet"></i>Money</a><a href="#" data-t="set"><i data-i="gear"></i>Settings</a></nav>
 <div id="timer" hidden><i data-i="clock"></i><b id="tleft">60</b><span>rest</span><a onclick="stopT()">Skip</a></div>
@@ -149,16 +165,27 @@ const day=(d=new Date())=>d.toLocaleDateString("en-CA");const $=id=>document.get
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $$=n=>"$"+(+n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt=t=>{const[h,m]=t.split(":");return((+h+11)%12+1)+":"+m+(+h<12?" AM":" PM")};
-function renderToday(){const now=new Date(),w=now.getDay(),p=S.plan[w],d=S.done[day()]||{};$("dayname").textContent=DAYS[w];
- const h=now.getHours();$("hello").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", Hassen";
- let n=0,t=0;if(!p||!p.ex.length){$("sessions").innerHTML=`<div class="card rest"><i data-i="moon"></i><h3>Rest day</h3><p class="mut">Recover, eat big, sleep well. Next: ${nextW()}</p></div>`}
- else{$("sessions").innerHTML=`<div class="card"><div class="sess"><h3><i data-i="fire"></i>${esc(p.name)}</h3><span class="pill"><i data-i="clock"></i>${fmt(p.time)}</span></div>`+p.ex.map((e,k)=>{const on=d[k];t++;if(on)n++;const rs=(e.d.match(/(\d+)s rest/)||[])[1]||60;
-  return `<div class="ex ${on?"done":""}"><button class="chk" onclick="tog(${k})">${on?P(IC.check):""}</button><div style="flex:1"><span>${esc(e.n)}</span><p class="mut">${esc(e.d)}</p></div><button class="ghost sm" onclick="rest(${rs})"><i data-i="clock"></i>${rs}s</button></div>`}).join("")+(t&&n===t?'<p class="win">Workout done. Nice work 💪</p>':"")+"</div>"}
+const EXC=["#ef4444","#f59e0b","#3b82f6","#8b5cf6","#10b981"];
+const sets=e=>+((e.d.match(/^(\d+)\s*x/)||[])[1]||3);
+function renderToday(){const now=new Date(),w=now.getDay(),p=S.plan[w],d=S.done[day()]||{};
+ const h=now.getHours();$("hello").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", Hassen";$("dayname").textContent=DAYS[w];
+ const fri=w===5&&now.toTimeString().slice(0,5)>="06:10"&&S.savedOn!==day();
+ $("savebanner").innerHTML=fri?`<div class="sban" onclick="goSave()"><span><i data-i="target"></i></span><div><b>Friday save day</b><p>Put something in your savings today</p></div><i data-i="plus"></i></div>`:"";
+ let n=0,t=0,tot=0,dn=0;
+ if(!p||!p.ex.length){$("wtitle").textContent="Rest day";$("wsub").textContent="Next: "+nextW();$("exhead").hidden=true;
+  $("sessions").innerHTML=`<div class="card empty"><i data-i="moon"></i><p>Recover, eat big, sleep well.</p></div>`;$("wstats").innerHTML=""}
+ else{const[nm,part]=p.name.split("·").map(x=>x.trim());$("wtitle").textContent=nm+" Day";$("wsub").textContent=(part||"")+" · "+fmt(p.time);$("exhead").hidden=false;
+  $("sessions").innerHTML=p.ex.map((e,k)=>{const S2=sets(e),c=d[k]===true?S2:(+d[k]||0),on=c>=S2;t++;if(on)n++;tot+=S2;dn+=Math.min(c,S2);
+   const rs=(e.d.match(/(\d+)s rest/)||[])[1]||60,col=EXC[k%5],reps=e.d.replace(/^\d+\s*x\s*/,"").replace(/\s*\(.*\)/,"");
+   return `<div class="excard ${on?"done":""}"><div class="eic" style="background:${col}18;color:${col}">${on?P(IC.check):P(IC.dumb)}</div><div class="mi"><b>${esc(e.n)}</b><p class="mut" style="margin:3px 0 8px">${esc(reps)} reps</p>
+   <div class="setrow">${[...Array(S2)].map((_,i)=>`<button class="setd ${i<c?"on":""}" onclick="setTap(${k},${i},${S2})" style="${i<c?`background:${col};border-color:${col}`:""}">${i+1}</button>`).join("")}<button class="restb" onclick="rest(${rs})"><i data-i="clock"></i>${rs}s</button></div></div></div>`}).join("")+(t&&n===t?'<p class="win">Workout done. Nice work 💪</p>':"");
+  $("wstats").innerHTML=[[`${dn}/${tot}`,"Sets done","dumb","#84cc16",tot?dn/tot:0],[p.ex.length,"Exercises","fire","#ef4444",t?n/t:0],[`~${Math.round(tot*1.8)}m`,"Workout time","clock","#3b82f6",tot?dn/tot:0]].map(([v,l,ic,col,f])=>`<div class="mac"><b>${v}</b><p class="mut">${l}</p><div class="mring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#f3f4f6" stroke-width="3.5"/><circle cx="18" cy="18" r="14" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 18 18)"/></svg><i data-i="${ic}" style="color:${col}"></i></div></div>`).join("")}
  $("prog").textContent=n+"/"+t;$("ringc").setAttribute("stroke-dasharray",(t?n/t*100:0)+" 100");
- $("week").innerHTML=[...Array(7)].map((_,i)=>{const dt=new Date(now);dt.setDate(now.getDate()-now.getDay()+i);const pl=S.plan[i],dd=S.done[day(dt)]||{},ok=pl&&pl.ex.length&&pl.ex.every((_,k)=>dd[k]);
-  return `<div class="wd ${i===w?"on":""} ${ok?"ok":""}"><b>${DAYS[i][0]}</b><span>${pl&&pl.ex.length?(ok?P(IC.check):P(IC.dumb)):"–"}</span></div>`}).join("");icons()}
+ $("week").innerHTML=[...Array(7)].map((_,i)=>{const dt=new Date(now);dt.setDate(now.getDate()-now.getDay()+i);const pl=S.plan[i],dd=S.done[day(dt)]||{},ok=pl&&pl.ex.length&&pl.ex.every((e,k)=>dd[k]===true||+dd[k]>=sets(e));
+  return `<div class="wd ${i===w?"on":""} ${ok?"ok":""}"><b>${DAYS[i].slice(0,3)}</b><span>${pl&&pl.ex.length?(ok?P(IC.check):P(IC.dumb)):P(IC.moon)}</span></div>`}).join("");icons()}
+function setTap(k,i,n){const d=S.done[day()]=S.done[day()]||{};const c=d[k]===true?n:(+d[k]||0);d[k]=i<c?i:i+1;save();renderToday();if(i>=c&&i+1<n){const e=S.plan[new Date().getDay()].ex[k];rest((e.d.match(/(\d+)s rest/)||[])[1]||60)}}
+function goSave(){document.querySelector('nav a[data-t=money]').click();setTimeout(openSav,250)}
 function nextW(){const w=new Date().getDay();for(let i=1;i<8;i++){const p=S.plan[(w+i)%7];if(p&&p.ex.length)return DAYS[(w+i)%7]+", "+p.name}return"none set"}
-function tog(k){const d=S.done[day()]=S.done[day()]||{};d[k]=!d[k];save();renderToday()}
 let TI;function rest(s){clearInterval(TI);let l=+s;$("timer").hidden=false;$("tleft").textContent=l;TI=setInterval(()=>{l--;$("tleft").textContent=l;if(l<=0){stopT();try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}},1000)}
 function stopT(){clearInterval(TI);$("timer").hidden=true}
 function addW(){const v=+$("win").value;if(!v)return;S.weights=S.weights.filter(w=>w.d!==day());S.weights.push({d:day(),v});save();$("win").value="";renderW()}
@@ -173,13 +200,20 @@ function renderFood(){const m=S.meals[fday()]||[],G=S.goals,t=k=>m.reduce((a,b)=
  $("kleft").textContent=Math.max(0,G.k-kc).toLocaleString();$("keaten").textContent=kc.toLocaleString()+" eaten of "+G.k.toLocaleString();$("kringc").setAttribute("stroke-dasharray",Math.min(100,kc/G.k*100)+" 100");
  const mk=[["protein","Protein","p","meat","#ef4444"],["carbs","Carbs","c","wheat","#f59e0b"],["fat","Fats","f","drop","#3b82f6"]];
  $("macros").innerHTML=mk.map(([k,l,g,ic,col])=>{const v=t(k),lf=G[g]-v;return `<div class="mac"><b>${Math.abs(lf)}g</b><p class="mut">${l} ${lf>=0?"left":"over"}</p><div class="mring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#f3f4f6" stroke-width="3.5"/><circle cx="18" cy="18" r="14" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,v/G[g]*100)} 100" transform="rotate(-90 18 18)"/></svg><i data-i="${ic}" style="color:${col}"></i></div></div>`}).join("");
- $("meals").innerHTML=m.length?m.map((x,i)=>`<div class="meal">${x.img?`<img src="${x.img}">`:`<div class="noimg"><i data-i="food"></i></div>`}<div class="mi"><div class="sess"><b>${esc(x.name)}</b><span class="tm">${x.time||""}</span></div><p><i data-i="fire"></i>${x.calories} calories</p><div class="mm"><span><i data-i="meat" style="color:#ef4444"></i>${x.protein}g</span><span><i data-i="wheat" style="color:#f59e0b"></i>${x.carbs}g</span><span><i data-i="drop" style="color:#3b82f6"></i>${x.fat}g</span><a class="del" onclick="delMeal(${i})"><i data-i="x"></i></a></div></div></div>`).join(""):`<div class="card empty"><i data-i="cam"></i><p>Tap <b>+</b> to snap your meal.<br>Marrow AI counts the calories, protein, carbs and fat.</p></div>`;
+ $("meals").innerHTML=m.length?m.map((x,i)=>`<div class="meal" onclick="openMeal(${i})">${x.img?`<img src="${x.img}">`:`<div class="noimg"><i data-i="food"></i></div>`}<div class="mi"><div class="sess"><b>${esc(x.name)}</b><span class="tm">${x.time||""}</span></div><p><i data-i="fire"></i>${x.calories} calories</p><div class="mm"><span><i data-i="meat" style="color:#ef4444"></i>${x.protein}g</span><span><i data-i="wheat" style="color:#f59e0b"></i>${x.carbs}g</span><span><i data-i="drop" style="color:#3b82f6"></i>${x.fat}g</span><a class="del" onclick="event.stopPropagation();delMeal(${i})"><i data-i="x"></i></a></div></div></div>`).join(""):`<div class="card empty"><i data-i="cam"></i><p>Tap <b>+</b> to snap your meal.<br>Marrow AI counts the calories, protein, carbs and fat.</p></div>`;
  const G2=S.goals;$("gk").value=G2.k;$("gp").value=G2.p;$("gc").value=G2.c;$("gf").value=G2.f;icons()}
+function openMeal(i){const x=(S.meals[fday()]||[])[i];if(!x)return;const G=S.goals,mk=[["protein","Protein","meat","#ef4444",G.p],["carbs","Carbs","wheat","#f59e0b",G.c],["fat","Fats","drop","#3b82f6",G.f]];
+ $("mdbody").innerHTML=`${x.img?`<img class="mdimg" src="${x.img}">`:`<div class="mdimg noimg"><i data-i="food"></i></div>`}<div class="mdc"><div class="sess"><span class="tm">${x.time||""}</span></div><h1>${esc(x.name)}</h1>
+ <div class="card kcal" style="margin-top:12px"><div><div class="huge">${x.calories}</div><p class="mut">Calories</p></div><div class="kring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#f3f4f6" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,x.calories/G.k*100)} 100" transform="rotate(-90 18 18)"/></svg><i data-i="fire"></i></div></div>
+ <div class="macros">${mk.map(([k,l,ic,col,g])=>`<div class="mac"><b>${x[k]}g</b><p class="mut">${l}</p><div class="mring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#f3f4f6" stroke-width="3.5"/><circle cx="18" cy="18" r="14" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,x[k]/g*100)} 100" transform="rotate(-90 18 18)"/></svg><i data-i="${ic}" style="color:${col}"></i></div></div>`).join("")}</div>
+ <p class="mut" style="text-align:center;margin:10px 0">${Math.round(x.calories/G.k*100)}% of your daily ${G.k.toLocaleString()} calories</p>
+ ${x.tip?`<p class="tip"><i data-i="spark"></i>${esc(x.tip)}</p>`:""}
+ <button class="ghost" style="width:100%;margin-top:10px;color:#ef4444;border-color:#fecaca" onclick="delMeal(${i});$('mdet').hidden=true"><i data-i="x"></i>Delete meal</button></div>`;$("mdet").hidden=false;$("mdet").scrollTop=0;icons($("mdet"))}
 function delMeal(i){S.meals[fday()].splice(i,1);save();renderFood()}
 function saveGoals(){S.goals={k:+$("gk").value||3000,p:+$("gp").value||150,c:+$("gc").value||350,f:+$("gf").value||90};save();renderFood()}
 document.querySelectorAll(".seg a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".seg a").forEach(x=>x.classList.remove("on"));a.classList.add("on");fd=+a.dataset.d;renderFood()});
 const shrink=(src,max,q)=>new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.src=src});
-const onPhoto=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=async()=>{const big=await shrink(r.result,1024,.82),th=await shrink(r.result,220,.7);
+const onPhoto=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=async()=>{const big=await shrink(r.result,1024,.82),th=await shrink(r.result,640,.72);
  $("shimg").src=big;$("shbody").innerHTML='<div class="scan"><span></span>Marrow AI is reading your meal…</div>';$("sheet").hidden=false;
  try{const res=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:ANON,Authorization:"Bearer "+ANON},body:JSON.stringify({mode:"food",image:big})});const j=await res.json();
   if(!j.ok||!j.food)throw new Error(j.reply||"AI error");const x=j.food;
@@ -201,7 +235,7 @@ function openSav(){$("ssbal").textContent=$$(S.sav);$("sgoal").value=S.goal.amt;
 document.querySelectorAll(".seg2 a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".seg2 a").forEach(x=>x.classList.remove("on"));a.classList.add("on");smode=a.dataset.m;$("sgo").textContent={add:"Add money",sub:"Take out",set:"Set balance"}[smode]});
 document.querySelectorAll(".chips a").forEach(a=>a.onclick=()=>{$("samt").value=a.dataset.v});
 function doSave(){const v=parseFloat($("samt").value),g=+$("sgoal").value;if(g>0)S.goal.amt=g;
- if(!isNaN(v)){S.sav=Math.round((smode==="add"?S.sav+v:smode==="sub"?Math.max(0,S.sav-v):v)*100)/100}save();closeOv();renderMoney();
+ if(!isNaN(v)){if(smode==="add"&&v>0)S.savedOn=day();S.sav=Math.round((smode==="add"?S.sav+v:smode==="sub"?Math.max(0,S.sav-v):v)*100)/100}save();closeOv();renderMoney();renderToday();
  const f=$("flip");if(!f.classList.contains("f")&&!isNaN(v))f.classList.add("f")}
 (()=>{const f=$("flip");let t,held=false;const start=()=>{held=false;t=setTimeout(()=>{held=true;openSav()},500)},end=e=>{clearTimeout(t);if(!held)f.classList.toggle("f");held=false;e.preventDefault()};
  f.addEventListener("touchstart",start,{passive:true});f.addEventListener("touchend",end);f.addEventListener("touchmove",()=>clearTimeout(t),{passive:true});
@@ -214,7 +248,7 @@ function savePlan(){const ex=$("pex").value.split("\n").map(x=>x.trim()).filter(
  if(ex.length)S.plan[$("pday").value]={name:$("pname").value||"Workout",time:$("ptime").value||"14:00",ex};else delete S.plan[$("pday").value];save();renderToday();alert("Saved")}
 function nstat(){$("nstat").textContent="Notifications: "+(!("Notification"in window)?"not supported here":Notification.permission)}
 async function askNotif(){if("Notification"in window)await Notification.requestPermission();nstat()}
-function tick(){const now=new Date(),p=S.plan[now.getDay()];if(!p||!p.ex.length)return;const k=day();if(now.toTimeString().slice(0,5)<p.time||S.fired[k])return;S.fired[k]=1;save();
+function tick(){const now=new Date();if(now.getDay()===5&&now.toTimeString().slice(0,5)>="06:10"&&!S.fired["sv"+day()]&&S.savedOn!==day()){S.fired["sv"+day()]=1;save();renderToday();try{if(Notification.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification("Marrow Health",{body:"Friday save day 💰 Add money to your savings."}))}catch(e){}}const p=S.plan[now.getDay()];if(!p||!p.ex.length)return;const k=day();if(now.toTimeString().slice(0,5)<p.time||S.fired[k])return;S.fired[k]=1;save();
  const d=S.done[k]||{};if(p.ex.every((_,j)=>d[j]))return;const msg=p.name+" time 💪 "+p.ex[0].n;
  try{if(Notification.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification("Marrow Health",{body:msg})).catch(()=>new Notification("Marrow Health",{body:msg}));else alert(msg)}catch(e){}}
 async function ask(){const q=$("q").value.trim();if(!q)return;const c=$("chat");$("q").value="";
